@@ -12,7 +12,29 @@ Built with **Angular 22** (standalone, zoneless) and the **`@authgear/web`** SDK
 
 ## Environment setup
 
-Setup the `endpoint` and `clientID` variables in `src/app/app.component.ts`.
+Copy `.env.template` to `.env` and fill in the values from your Authgear application:
+
+```bash
+cp .env.template .env
+```
+
+```
+NG_APP_AUTHGEAR_ENDPOINT=<your_app_endpoint>
+NG_APP_AUTHGEAR_CLIENT_ID=<your_client_id>
+```
+
+These are build-time, public values (they are inlined into the browser bundle).
+A pre-build step (`scripts/generate-env.mjs`) reads them and generates
+`src/environments/environment.ts`, which the app imports; it runs automatically
+before `npm start`, `npm run build`, and `npm test`. Restart the dev server after
+changing `.env`.
+
+### Register the redirect URIs in Authgear
+
+On your Authgear application, add:
+
+- **Authorized Redirect URIs**: `http://localhost:4000/auth-redirect`
+- **Post Logout Redirect URIs**: `http://localhost:4000/`
 
 ## Development server
 

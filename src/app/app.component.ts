@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import authgear from '@authgear/web';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -12,8 +13,8 @@ export class AppComponent implements OnInit {
   // configure Authgear container instance
   initAuthgear(): Promise<void> {
     return authgear.configure({
-      endpoint: '<your_app_endpoint>',
-      clientID: '<your_client_id>',
+      endpoint: environment.authgearEndpoint,
+      clientID: environment.authgearClientID,
       sessionType: 'refresh_token',
     });
   }
