@@ -1,15 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import { UserService } from '../services/user.service';
-import authgear from '@authgear/web';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import authgear from '@authgear/web';
 
 @Component({
   selector: 'app-auth-redirect',
   templateUrl: './auth-redirect.component.html',
-  styleUrls: ['./auth-redirect.component.css'],
+  styleUrl: './auth-redirect.component.css',
 })
 export class AuthRedirectComponent implements OnInit {
-  constructor(private router: Router, private user: UserService) {}
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
     authgear

@@ -1,27 +1,27 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { UserService } from '../services/user.service';
-import authgear, { Page } from '@authgear/web';
+import authgear, { Page, PromptOption } from '@authgear/web';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
+  styleUrl: './home.component.css',
 })
 export class HomeComponent implements OnInit {
-  isLoading: boolean = false;
-  greetingMessage: string = '';
+  readonly user = inject(UserService);
 
-  constructor(public user: UserService) {}
+  readonly isLoading = signal(false);
+  readonly greetingMessage = signal('');
 
   async updateGreetingMessage() {
-    this.isLoading = true;
+    this.isLoading.set(true);
     try {
-      if (this.user.isLoggedIn) {
+      if (this.user.isLoggedIn()) {
         const userInfo = await authgear.fetchUserInfo();
-        this.greetingMessage = 'The current User sub: ' + userInfo.sub;
+        this.greetingMessage.set('The current User sub: ' + userInfo.sub);
       }
     } finally {
-      this.isLoading = false;
+      this.isLoading.set(false);
     }
   }
 
@@ -35,7 +35,7 @@ export class HomeComponent implements OnInit {
     authgear
       .startAuthentication({
         redirectURI: 'http://localhost:4000/auth-redirect',
-        prompt: 'login',
+        prompt: PromptOption.Login,
       })
       .then(
         () => {
@@ -55,7 +55,7 @@ export class HomeComponent implements OnInit {
       })
       .then(
         () => {
-          this.greetingMessage = '';
+          this.greetingMessage.set('');
         },
         (err) => {
           console.error(err);

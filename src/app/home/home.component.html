@@ -1,13 +1,21 @@
 <h1>Home Page</h1>
-<span *ngIf="isLoading">Loading</span>
-<span *ngIf="greetingMessage">{{ greetingMessage }}</span>
-<div *ngIf="!user.isLoggedIn">
-  <button type="button" (click)="startLogin()">Login</button>
-</div>
-<div *ngIf="user.isLoggedIn">
-  <button type="button" (click)="logout()">Logout</button>
-  <br />
-  <a target="_blank" rel="noreferrer" (click)="userSetting($event)" href="#">
-    User Setting
-  </a>
-</div>
+@if (isLoading()) {
+  <span>Loading</span>
+}
+@if (greetingMessage()) {
+  <span>{{ greetingMessage() }}</span>
+}
+@if (!user.isLoggedIn()) {
+  <div>
+    <button type="button" (click)="startLogin()">Login</button>
+  </div>
+}
+@if (user.isLoggedIn()) {
+  <div>
+    <button type="button" (click)="logout()">Logout</button>
+    <br />
+    <a target="_blank" rel="noreferrer" (click)="userSetting($event)" href="#">
+      User Setting
+    </a>
+  </div>
+}

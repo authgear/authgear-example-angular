@@ -23,13 +23,15 @@ plumbing.
 | `@angular/*` (core, common, forms, router, animations, platform-browser, compiler) | `^14.1.0` | `^22.0.0` |
 | `@angular/cli`, `@angular-devkit/build-angular` → `@angular/build` | `~14.1.3` | `^22.0.0` |
 | `@angular/compiler-cli` | `^14.1.0` | `^22.0.0` |
-| `typescript` | `~4.7.2` | version pinned by Angular 22 (`~5.9`) |
+| `typescript` | `~4.7.2` | `~6.0.2` (pinned by Angular 22) |
 | `rxjs` | `~7.5.0` | `~7.8.0` |
-| `zone.js` | `~0.11.4` | version pinned by Angular 22 |
+| `zone.js` | `~0.11.4` | **removed** — v22 is zoneless by default |
 | `@authgear/web` | `1.0.1` | `5.1.0` |
-| `@types/jasmine`, `jasmine-core`, `karma*` | v4/v6 era | versions from Angular 22 scaffold |
+| test tooling | Karma + Jasmine | **Vitest** + jsdom (v22 default) |
 
-Node 22 is already installed locally (Angular 22 requires Node 20+). ✓
+Node: Angular 22 requires `>=22.22.3` or `>=24.15.0`. The global asdf Node is
+`22.20.0` (too old), but `24.16.0` is already installed. Repo pins `nodejs 24.16.0`
+via a local `.tool-versions` so the global default is untouched.
 
 ## SDK compatibility (verified against Authgear docs)
 
@@ -46,15 +48,18 @@ is a version bump with **no code changes**:
   `bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] })`.
 - **`app.routes.ts`** holds the two routes (unchanged): `''` → `HomeComponent`,
   `'auth-redirect'` → `AuthRedirectComponent`.
-- Each component gets `standalone: true` (the v22 default) and imports what its
-  template needs (`RouterOutlet` on the root component).
+- Standalone components (the v22 default; no `standalone: true` needed) importing
+  what their template needs (`RouterOutlet` on the root component).
 - **`inject()`** replaces constructor injection (`UserService`, `Router`).
-- **New control flow** (`@if`/`@for`) in templates wherever `*ngIf`/`*ngFor`
-  currently appears.
-- **`@angular/build` (esbuild)** builder in `angular.json`; `browserTarget` →
-  `buildTarget`; drop the separate `polyfills.ts` in favor of the `polyfills`
-  array (zone.js) per the v22 scaffold.
-- `tsconfig*.json` regenerated to the v22 scaffold shape (stricter defaults).
+- **New control flow** (`@if`) in templates replacing `*ngIf`.
+- **Zoneless + signals.** No `zone.js`, no polyfills. Component state that drives
+  the template becomes signals so the UI updates without zone change detection:
+  `UserService.isLoggedIn` → `signal(false)`; `HomeComponent.isLoading` /
+  `greetingMessage` → signals. Templates read them as `x()`.
+- **`@angular/build:application`** builder (esbuild) in `angular.json`;
+  `serve` uses `buildTarget` and keeps port 4000.
+- Assets move to a `public/` directory (v22 convention); `favicon.ico` moves there.
+- `tsconfig*.json` regenerated to the v22 scaffold shape (TS 6, stricter defaults).
 
 ## What stays identical
 
@@ -67,17 +72,18 @@ is a version bump with **no code changes**:
 
 ## Testing
 
-Keep **Karma + Jasmine** (fully supported in Angular 22). Port the three existing
-spec files (`app.component.spec.ts`, `home.component.spec.ts`,
-`auth-redirect.component.spec.ts`) so they compile and pass against the standalone
-setup (`TestBed.configureTestingModule({ imports: [Component] })` instead of
-`declarations`).
+Switch to **Vitest** (the v22 default, `@angular/build:unit-test` + jsdom); Karma
+is deprecated. The three original spec files are stale CLI defaults — the
+`app.component.spec.ts` asserts a `title` field and `.content span` that the real
+`AppComponent` never had, so the old suite would have failed. Replace them with
+correct minimal specs: `TestBed.configureTestingModule({ imports: [Component],
+providers: [provideRouter([])] })` and a `should create` assertion per component.
 
 ## Verification (evidence before "done")
 
 1. `rm -rf node_modules package-lock.json && npm install` — clean resolve.
 2. `npm run build` (`ng build`) — succeeds.
-3. `npm test -- --watch=false --browsers=ChromeHeadless` — all specs pass.
+3. `npm test` (Vitest, single run) — all specs pass.
 4. `npm start` (`ng serve --port 4000`) — app boots, home page renders, no
    console errors (Authgear `configure` runs with placeholder values; login is
    not exercised since it needs a real tenant).

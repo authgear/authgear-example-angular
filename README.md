@@ -1,8 +1,14 @@
 # Getting Started with Authgear Angular Tutorial Demo App
 
-This repo is the sample code of this tutorial: https://docs.authgear.com/tutorials/spa/angular
+This repo is the sample code of this tutorial: https://docs.authgear.com/get-started/single-page-app/angular
 
 You can follow the tutorial to learn how to integrate Authgear with your Angular single page applications.
+
+Built with **Angular 22** (standalone, zoneless) and the **`@authgear/web`** SDK.
+
+## Requirements
+
+- Node.js `>=22.22.3` or `>=24.15.0` (this repo pins `nodejs 24.16.0` via `.tool-versions`).
 
 ## Environment setup
 
@@ -18,16 +24,12 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Run `npm test` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ## Further help
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/cli) page.

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AuthRedirectComponent } from './auth-redirect.component';
 
@@ -8,9 +9,9 @@ describe('AuthRedirectComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AuthRedirectComponent ]
-    })
-    .compileComponents();
+      imports: [AuthRedirectComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AuthRedirectComponent);
     component = fixture.componentInstance;
