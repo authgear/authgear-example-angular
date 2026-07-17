@@ -13,6 +13,9 @@
     "test": "ng test"
   },
   "private": true,
+  "overrides": {
+    "esbuild": "^0.28.1"
+  },
   "dependencies": {
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",
