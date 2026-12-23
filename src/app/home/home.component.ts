@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { UserService } from '../services/user.service';
 import authgear, { Page, PromptOption } from '@authgear/web';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-home',
@@ -34,7 +35,7 @@ export class HomeComponent implements OnInit {
   startLogin(): void {
     authgear
       .startAuthentication({
-        redirectURI: 'http://localhost:4000/auth-redirect',
+        redirectURI: environment.authgearRedirectURI,
         prompt: PromptOption.Login,
       })
       .then(

@@ -36,6 +36,7 @@ if (existsSync(envPath)) {
 const read = (key) => process.env[key] ?? fileEnv[key] ?? '';
 const endpoint = read('NG_APP_AUTHGEAR_ENDPOINT');
 const clientID = read('NG_APP_AUTHGEAR_CLIENT_ID');
+const redirectURI = read('NG_APP_AUTHGEAR_REDIRECT_URL');
 
 const outPath = resolve(root, 'src/environments/environment.ts');
 mkdirSync(dirname(outPath), { recursive: true });
@@ -45,6 +46,7 @@ const contents = `// GENERATED FILE - do not edit.
 export const environment = {
   authgearEndpoint: ${JSON.stringify(endpoint)},
   authgearClientID: ${JSON.stringify(clientID)},
+  authgearRedirectURI: ${JSON.stringify(redirectURI)},
 };
 `;
 
@@ -52,5 +54,5 @@ writeFileSync(outPath, contents);
 console.log(
   `[generate-env] wrote ${outPath} (endpoint=${endpoint || '<empty>'}, clientID=${
     clientID ? '<set>' : '<empty>'
-  })`
+  }, redirectURI=${redirectURI || '<empty>'})`
 );
