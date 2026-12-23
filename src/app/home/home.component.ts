@@ -48,19 +48,19 @@ export class HomeComponent implements OnInit {
       );
   }
 
-  logout(): void {
-    authgear
-      .logout({
-        redirectURI: 'http://localhost:4000/',
-      })
-      .then(
-        () => {
-          this.greetingMessage.set('');
-        },
-        (err) => {
-          console.error(err);
-        }
-      );
+  async logout(): Promise<void> {
+    try {
+      // force: clear the local session even if revoking the token fails.
+      await authgear.logout({
+        force: true,
+        redirectURI: window.location.origin + '/',
+      });
+    } catch (err) {
+      console.error(err);
+    } finally {
+      // Logout does not navigate. Reload at "/" so the page starts logged out.
+      window.location.replace('/');
+    }
   }
 
   async userSetting(event: MouseEvent) {
