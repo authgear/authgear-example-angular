@@ -41,6 +41,7 @@ Fill in `.env`:
 ```bash
 NG_APP_AUTHGEAR_ENDPOINT=https://your-project.authgear.cloud
 NG_APP_AUTHGEAR_CLIENT_ID=your-client-id
+NG_APP_AUTHGEAR_REDIRECT_URL=http://localhost:4000/auth-redirect
 ```
 
 These are build-time, **public** values that get inlined into the browser bundle — do not put secrets here. A pre-build step (`scripts/generate-env.mjs`) reads them and generates `src/environments/environment.ts`, which the app imports. It runs automatically before `npm start`, `npm run build`, and `npm test`, so you rarely call it directly. Restart the dev server after editing `.env`.
